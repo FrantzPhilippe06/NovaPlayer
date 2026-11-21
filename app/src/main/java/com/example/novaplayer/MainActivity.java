@@ -86,6 +86,25 @@ public class MainActivity extends AppCompatActivity {
         textAucunMedia.setVisibility(View.VISIBLE);
         listMedias.setVisibility(View.GONE);
 
+        adaptateur.setListener(media -> {
+            Intent intent;
+
+            if (media.isVideo()){
+                intent = new Intent(
+                        MainActivity.this,
+                        LecteurVideoActivity.class
+                );
+            }else{
+                intent = new Intent(
+                        MainActivity.this,
+                        LecteurAudioActivity.class
+                );
+            }
+            intent.putExtra("uriName",media.getUri().toString());
+            intent.putExtra("titreMedia", media.getTitre());
+            startActivity(intent);
+        });
+
         // Ajoute les trois onglets à l'écran
         TabLayout barreOnglets = findViewById(R.id.barre_onglets);
         barreOnglets.addTab(

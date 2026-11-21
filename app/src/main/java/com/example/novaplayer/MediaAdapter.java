@@ -17,6 +17,16 @@ public class MediaAdapter
         this.medias = medias;
     }
 
+    public interface OnMediaClickListener{
+        void onMediaClick(Media media);
+    }
+
+    private OnMediaClickListener listener;
+
+    public void setListener(OnMediaClickListener listener) {
+        this.listener = listener;
+    }
+
     @NonNull
     @Override
     public MediaViewHolder onCreateViewHolder(
@@ -36,6 +46,15 @@ public class MediaAdapter
 
         holder.titre.setText(media.getTitre());
         holder.details.setText(media.getDetail());
+
+
+        holder.itemView.setOnClickListener(v -> {
+
+            if (listener != null) {
+                listener.onMediaClick(media);
+            }
+        });
+
     }
 
     @Override
