@@ -33,6 +33,7 @@ import com.google.android.material.tabs.TabLayout;
 public class MainActivity extends AppCompatActivity {
     private final List<Media> videos = new ArrayList<>();
     private final List<Media> audios = new ArrayList<>();
+    private final List<Media> recents = new ArrayList<>();
     private final List<Media> mediasAffiches = new ArrayList<>();
     private MediaAdapter adaptateur;
     private RecyclerView listMedias;
@@ -193,10 +194,18 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void demandePermissions() {
-        demandePermissions.launch(new String[]{
-                Manifest.permission.READ_MEDIA_VIDEO,
-                Manifest.permission.READ_MEDIA_AUDIO
-        });
+
+        if(Build.VERSION.SDK_INT >= 34){
+            demandePermissions.launch(new String[]{
+                    Manifest.permission.READ_MEDIA_VIDEO,
+                    Manifest.permission.READ_MEDIA_AUDIO
+            });
+        } else if (Build.VERSION.SDK_INT >= 33) {
+            demandePermissions.launch(new String[]{
+                    Manifest.permission.READ_MEDIA_VIDEO,
+                    Manifest.permission.READ_MEDIA_AUDIO
+            });
+        }
     }
 
     private void chargerVideos() {

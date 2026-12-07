@@ -1,13 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Accès aux vidéos sur Android -->
+    <!-- Accès aux vidéos sur Android 13 -->
     <uses-permission
         android:name="android.permission.READ_MEDIA_VIDEO" />
 
-    <!-- Accès aux audios sur Android -->
+    <!-- Accès aux audios sur Android 13-->
     <uses-permission
         android:name="android.permission.READ_MEDIA_AUDIO" />
+
+    <!-- Accès aux audios sur Android 13-->
+    <uses-permission
+        android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
 
     <application
         android:allowBackup="true"
