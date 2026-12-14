@@ -53,6 +53,9 @@ public class LecteurVideoActivity extends AppCompatActivity {
         initialiserLecture();
         preparerVideo();
 
+        initialiserRepetition();
+        initialiserEcranAllume();
+
         handler.post(miseAJourProgression);
 
     }
@@ -214,5 +217,40 @@ public class LecteurVideoActivity extends AppCompatActivity {
 
         super.onDestroy();
     }
+
+    private void initialiserRepetition() {
+
+        vueVideo.setOnCompletionListener(lecteur -> {
+
+            if (optionRepetition.isChecked()) {
+
+                // 1. Replacer la vidéo au début
+                vueVideo.seekTo(0);
+                // 2. Relancer la lecture
+                vueVideo.start();
+                // 3. Mettre le texte du bouton
+                boutonLecture.setText("Pause");
+            } else {
+
+                // 1. Mettre le texte du bouton à "Play"
+                boutonLecture.setText("Play");
+            }
+        });
+    }
+
+
+    private void initialiserEcranAllume() {
+
+        // Appliquer l'état initial de l'interrupteur
+        vueVideo.setKeepScreenOn(optionEcranAllumer.isChecked());
+
+        optionEcranAllumer.setOnCheckedChangeListener(
+                (bouton, estActive) -> {
+                    vueVideo.setKeepScreenOn(estActive);
+
+                }
+        );
+    }
+
 
 }
