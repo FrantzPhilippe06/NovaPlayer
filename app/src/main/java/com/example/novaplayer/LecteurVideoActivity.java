@@ -23,8 +23,8 @@ public class LecteurVideoActivity extends AppCompatActivity {
     private TextView titreVideo;
     private TextView tempsActuel;
     private TextView tempsTotal;
+    private TextView nomVideo;
     private Button boutonLecture;
-    private Button boutonPause;
     private Button boutonArret;
     private Button boutonAvancer;
     private Button boutonReculer;
@@ -38,6 +38,13 @@ public class LecteurVideoActivity extends AppCompatActivity {
         setContentView(R.layout.lecteur_video);
 
         initialiserVues();
+
+        String titre = getIntent().getStringExtra("titreMedia");
+
+        if (titre != null) {
+            nomVideo.setText(titre);
+        }
+
     }
 
     private void initialiserVues() {
@@ -48,9 +55,9 @@ public class LecteurVideoActivity extends AppCompatActivity {
         titreVideo = findViewById(R.id.titre_video);
         tempsActuel = findViewById(R.id.temps_actuel);
         tempsTotal = findViewById(R.id.temps_total);
+        nomVideo = findViewById(R.id.nom_video);
 
         boutonLecture = findViewById(R.id.bouton_lecture);
-        boutonPause = findViewById(R.id.bouton_pause);
         boutonArret = findViewById(R.id.bouton_arret);
         boutonAvancer = findViewById(R.id.bouton_avancer);
         boutonReculer = findViewById(R.id.bouton_reculer);
