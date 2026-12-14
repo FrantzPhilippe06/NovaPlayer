@@ -79,42 +79,56 @@
 
         </LinearLayout>
 
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:gravity="center"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:gravity="center">
 
             <Button
                 android:id="@+id/bouton_reculer_audio"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="4dp"
-                android:text="-10s" />
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:layout_margin="2dp"
+                android:text="-10s"
+                android:textSize="12sp"
+                android:padding="0dp" />
 
             <Button
                 android:id="@+id/bouton_lecture_audio"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="4dp"
-                android:text="Play" />
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:layout_margin="2dp"
+                android:text="Play"
+                android:textSize="12sp"
+                android:padding="0dp" />
 
             <Button
                 android:id="@+id/bouton_arret_audio"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="4dp"
-                android:text="Arrêt" />
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:layout_margin="2dp"
+                android:text="Arrêt"
+                android:textSize="12sp"
+                android:padding="0dp" />
 
             <Button
                 android:id="@+id/bouton_avancer_audio"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="4dp"
-                android:text="+10s" />
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:layout_margin="2dp"
+                android:text="+10s"
+                android:textSize="12sp"
+                android:padding="0dp" />
 
         </LinearLayout>
+
 
 
         <androidx.appcompat.widget.SwitchCompat
