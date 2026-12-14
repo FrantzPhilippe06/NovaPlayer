@@ -11,6 +11,9 @@ import android.widget.MediaController;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 
+import android.os.Handler;
+import android.os.Looper;
+
 /**
  * Activité responsable de l'interface du lecteur vidéo.
  *
@@ -32,6 +35,7 @@ public class LecteurVideoActivity extends AppCompatActivity {
     private Button boutonReculer;
     private SwitchCompat optionRepetition;
     private SwitchCompat optionEcranAllumer;
+    private final Handler handler = new Handler(Looper.getMainLooper());
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,6 +52,8 @@ public class LecteurVideoActivity extends AppCompatActivity {
         }
         initialiserLecture();
         preparerVideo();
+
+        handler.post(miseAJourProgression);
 
     }
 
@@ -94,11 +100,6 @@ public class LecteurVideoActivity extends AppCompatActivity {
         // Charge la vidéo dans VideoView
         vueVideo.setVideoURI(uriVideo);
 
-        // Attend que la vidéo soit prête
-        vueVideo.setOnPreparedListener(lecteur -> {
-            boutonLecture.setEnabled(true);
-        });
-
         // Gère les erreurs de lecture
         vueVideo.setOnErrorListener((lecteur, quoi, extra) -> {
             Toast.makeText(this,
@@ -118,6 +119,11 @@ public class LecteurVideoActivity extends AppCompatActivity {
 
         vueVideo.setOnPreparedListener(lecteur -> {
             boutonLecture.setEnabled(true);
+
+            int duree = vueVideo.getDuration();
+            seekbar.setMax(duree);
+
+            tempsTotal.setText(formaterTemps(duree));
         });
 
         boutonLecture.setOnClickListener(v -> {
@@ -167,6 +173,46 @@ public class LecteurVideoActivity extends AppCompatActivity {
                 vueVideo.seekTo(nouvellePosition);
             }
         });
+    }
+
+    private String formaterTemps(int millisegondes){
+        int secondes = millisegondes / 1000;
+        int minutes = secondes / 60;
+        int secondesTrestantes = secondes % 60;
+
+        return String.format(
+                java.util.Locale.getDefault(),
+                "%02d:%02d",
+                minutes,
+                secondesTrestantes
+        );
+    }
+
+    private final Runnable miseAJourProgression = new Runnable() {
+
+        @Override
+        public void run() {
+
+            // Récupérer la position actuelle
+            int position = vueVideo.getCurrentPosition();
+
+            // Mettre à jour la barre
+            seekbar.setProgress(position);
+
+            // Mettre à jour le temps affiché
+            tempsActuel.setText(formaterTemps(position));
+
+            // Reprogrammer cette tâche dans 500 ms
+            handler.postDelayed(this, 500);
+        }
+    };
+
+    @Override
+    protected void onDestroy() {
+
+        handler.removeCallbacks(miseAJourProgression);
+
+        super.onDestroy();
     }
 
 }
