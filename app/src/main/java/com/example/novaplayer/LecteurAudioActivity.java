@@ -9,6 +9,8 @@ import android.widget.TextView;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.widget.Toast;
+import android.os.Handler;
+import android.os.Looper;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
@@ -29,6 +31,7 @@ public class LecteurAudioActivity extends AppCompatActivity {
     private SwitchCompat optionRepetition;
     private SwitchCompat optionEcranAllume;
     private MediaPlayer lecteurAudio;
+    private final Handler handler = new Handler(Looper.getMainLooper());
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,7 +50,32 @@ public class LecteurAudioActivity extends AppCompatActivity {
         preparerAudio();
 
         if (lecteurAudio != null) {
+
+            int duree = lecteurAudio.getDuration();
+
+            seekbar.setMax(Math.max(0, duree));
+            tempsTotal.setText(formaterTemps(duree));
+            tempsActuel.setText(formaterTemps(0));
+
             initialiserLecture();
+            initialiserRepetition();
+
+
+            // Appliquer le choix initial
+            getWindow().getDecorView()
+                    .setKeepScreenOn(optionEcranAllume.isChecked());
+
+            // Réagir aux changements
+            optionEcranAllume.setOnCheckedChangeListener(
+                    (bouton, estActive) -> {
+
+                        getWindow().getDecorView()
+                                .setKeepScreenOn(estActive);
+                    }
+            );
+
+            handler.post(miseAJourProgression);
+
         } else {
             boutonLecture.setEnabled(false);
         }
@@ -127,11 +155,11 @@ public class LecteurAudioActivity extends AppCompatActivity {
 
 
         boutonArret.setOnClickListener(v -> {
-            if(lecteurAudio == null){
+            if (lecteurAudio == null) {
                 return;
             }
 
-            if(lecteurAudio.isPlaying()){
+            if (lecteurAudio.isPlaying()) {
                 lecteurAudio.pause();
             }
 
@@ -149,7 +177,7 @@ public class LecteurAudioActivity extends AppCompatActivity {
             int position = lecteurAudio.getCurrentPosition();
             int duree = lecteurAudio.getDuration();
             int positionVoulu = position + 10000;
-            int nouvellePosition = Math.min(positionVoulu, duree );
+            int nouvellePosition = Math.min(positionVoulu, duree);
 
             lecteurAudio.seekTo(nouvellePosition);
 
@@ -163,11 +191,10 @@ public class LecteurAudioActivity extends AppCompatActivity {
 
             int position = lecteurAudio.getCurrentPosition();
 
-            int nouvellePosition = Math.max( 0, position - 10000);
+            int nouvellePosition = Math.max(0, position - 10000);
 
             lecteurAudio.seekTo(nouvellePosition);
         });
-
 
 
     }
@@ -175,6 +202,7 @@ public class LecteurAudioActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
 
+        handler.removeCallbacks(miseAJourProgression);
         if (lecteurAudio != null) {
             lecteurAudio.release();
             lecteurAudio = null;
@@ -183,6 +211,85 @@ public class LecteurAudioActivity extends AppCompatActivity {
         super.onDestroy();
     }
 
+
+    private String formaterTemps(int millisecondes) {
+        int secondes = millisecondes / 1000;
+        int minutes = secondes / 60;
+        int heures = minutes / 60;
+        int minutesRestants = minutes % 60;
+        int secondesRestantes = secondes % 60;
+
+        if (heures > 0) {
+            return String.format(
+                    java.util.Locale.getDefault(),
+                    "%02d:%02d:%02d",
+                    heures,
+                    minutesRestants,
+                    secondesRestantes
+            );
+        } else {
+
+
+            return String.format(
+                    java.util.Locale.getDefault(),
+                    "%02d:%02d",
+                    minutes,
+                    secondesRestantes
+            );
+        }
+    }
+
+
+    private final Runnable miseAJourProgression = new Runnable() {
+
+        @Override
+        public void run() {
+
+            if (lecteurAudio != null) {
+                int position = lecteurAudio.getCurrentPosition();
+                seekbar.setProgress(position);
+
+                tempsActuel.setText(formaterTemps(position));
+
+                handler.postDelayed(this, 500);
+            }
+        }
+    };
+
+
+    /**
+     * Configure la répétition du fichier audio.
+     */
+    private void initialiserRepetition() {
+
+        if (lecteurAudio == null) {
+            return;
+        }
+
+        // Appliquer l'état initial du Switch
+        lecteurAudio.setLooping(optionRepetition.isChecked());
+
+        // Réagir aux changements du Switch
+        optionRepetition.setOnCheckedChangeListener(
+                (bouton, estActive) -> {
+
+                    if(optionRepetition.isChecked()){
+                        lecteurAudio.setLooping(true);
+                    }else {
+                        lecteurAudio.setLooping(false);
+                    }
+                }
+        );
+
+
+        lecteurAudio.setOnCompletionListener(lecteur -> {
+
+            // À la fin de la lecture, remettre le bouton à Play.
+            boutonLecture.setText("Play");
+
+        });
+
+    }
 
 
 }
