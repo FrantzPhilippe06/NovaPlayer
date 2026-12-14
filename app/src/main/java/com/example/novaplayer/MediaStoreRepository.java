@@ -19,7 +19,7 @@ public class MediaStoreRepository {
 
     public List<Media> obtenirVideos(){
         List<Media> videos = new ArrayList<>();
-
+        String ordreTri = MediaStore.Video.Media.DATE_ADDED + " DESC";
         Uri uriVideo = MediaStore.Video.Media.EXTERNAL_CONTENT_URI;
 
         String[] colonnes = {
@@ -32,7 +32,7 @@ public class MediaStoreRepository {
                 colonnes,
                 null,
                 null,
-                null
+                ordreTri
         );
 
         if (curseur == null) {
@@ -63,7 +63,7 @@ public class MediaStoreRepository {
 
     public List<Media> obtenirAudios(){
         List<Media> audios = new ArrayList<>();
-
+        String ordreTri = MediaStore.Audio.Media.DATE_ADDED + " DESC";
         Uri uriAudio = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI;
 
         String[] colonnes = {
@@ -71,7 +71,12 @@ public class MediaStoreRepository {
                 MediaStore.Audio.Media.DISPLAY_NAME
         };
 
-        Cursor curseur = resolver.query(uriAudio, colonnes, null, null, null);
+        Cursor curseur = resolver.query(
+                uriAudio,
+                colonnes,
+                null,
+                null,
+                ordreTri);
 
         if (curseur == null){
             return audios;

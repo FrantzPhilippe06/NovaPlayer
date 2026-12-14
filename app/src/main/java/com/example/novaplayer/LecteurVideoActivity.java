@@ -135,6 +135,38 @@ public class LecteurVideoActivity extends AppCompatActivity {
                 boutonLecture.setText("Pause");
             }
         });
+
+        boutonArret.setOnClickListener( v -> {
+            vueVideo.pause();
+            vueVideo.seekTo(0);
+            boutonLecture.setText("Play");
+        });
+
+        boutonAvancer.setOnClickListener( v -> {
+            int position = vueVideo.getCurrentPosition();
+
+            int nouvellePosition = position + 10000;
+
+            if ( (nouvellePosition) < vueVideo.getDuration()){
+                vueVideo.seekTo(nouvellePosition);
+            }else{
+                vueVideo.seekTo(vueVideo.getDuration());
+
+                boutonLecture.setText("Play");
+            }
+        });
+
+        boutonReculer.setOnClickListener(v -> {
+            int position = vueVideo.getCurrentPosition();
+
+            int nouvellePosition = position - 10000;
+
+            if(nouvellePosition < 0){
+                vueVideo.seekTo(0);
+            }else {
+                vueVideo.seekTo(nouvellePosition);
+            }
+        });
     }
 
 }
