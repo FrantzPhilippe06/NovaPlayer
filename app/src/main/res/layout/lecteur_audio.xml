@@ -101,6 +101,13 @@
                 android:text="Play" />
 
             <Button
+                android:id="@+id/bouton_arret_audio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:text="Arrêt" />
+
+            <Button
                 android:id="@+id/bouton_avancer_audio"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -109,27 +116,6 @@
 
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:orientation="horizontal">
-
-            <Button
-                android:id="@+id/bouton_pause_audio"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="4dp"
-                android:text="Pause" />
-
-            <Button
-                android:id="@+id/bouton_arret_audio"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="4dp"
-                android:text="Arrêt" />
-
-        </LinearLayout>
 
         <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/option_repetition_audio"

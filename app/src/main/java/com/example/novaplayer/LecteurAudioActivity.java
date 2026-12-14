@@ -48,7 +48,6 @@ public class LecteurAudioActivity extends AppCompatActivity {
         seekbar = findViewById(R.id.seekbar_audio);
 
         boutonLecture = findViewById(R.id.bouton_lecture_audio);
-        boutonPause = findViewById(R.id.bouton_pause_audio);
         boutonArret = findViewById(R.id.bouton_arret_audio);
         boutonAvancer = findViewById(R.id.bouton_avancer_audio);
         boutonReculer = findViewById(R.id.bouton_reculer_audio);

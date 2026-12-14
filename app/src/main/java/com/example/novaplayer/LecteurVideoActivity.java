@@ -121,7 +121,19 @@ public class LecteurVideoActivity extends AppCompatActivity {
         });
 
         boutonLecture.setOnClickListener(v -> {
-            vueVideo.start();
+
+            if (vueVideo.isPlaying()) {
+
+                // La vidéo joue : on la met en pause.
+                vueVideo.pause();
+                boutonLecture.setText("Play");
+
+            } else {
+
+                // La vidéo ne joue pas : on la démarre.
+                vueVideo.start();
+                boutonLecture.setText("Pause");
+            }
         });
     }
 
