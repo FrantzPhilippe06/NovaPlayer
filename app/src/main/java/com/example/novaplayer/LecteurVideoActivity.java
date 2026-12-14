@@ -1,6 +1,8 @@
 package com.example.novaplayer;
 
+import android.net.Uri;
 import android.os.Bundle;
+import android.widget.Toast;
 import android.widget.VideoView;
 import android.widget.SeekBar;
 import android.widget.TextView;
@@ -44,6 +46,8 @@ public class LecteurVideoActivity extends AppCompatActivity {
         if (titre != null) {
             nomVideo.setText(titre);
         }
+        initialiserLecture();
+        preparerVideo();
 
     }
 
@@ -65,4 +69,60 @@ public class LecteurVideoActivity extends AppCompatActivity {
         optionRepetition = findViewById(R.id.option_repetition);
         optionEcranAllumer = findViewById(R.id.option_ecran_allumer);
     }
+
+
+    /**
+     * Prépare la vidéo sélectionnée pour la lecture.
+     */
+    private void preparerVideo() {
+
+        // Récupère l'adresse envoyée par MainActivity
+        String adresse = getIntent().getStringExtra("uriName");
+
+        // Vérifie qu'une adresse a été transmise
+        if (adresse == null || adresse.isEmpty()) {
+            Toast.makeText(this,
+                    "Aucune vidéo sélectionnée",
+                    Toast.LENGTH_SHORT).show();
+            boutonLecture.setEnabled(false);
+            return;
+        }
+
+        // Transforme le texte en objet Uri
+        Uri uriVideo = Uri.parse(adresse);
+
+        // Charge la vidéo dans VideoView
+        vueVideo.setVideoURI(uriVideo);
+
+        // Attend que la vidéo soit prête
+        vueVideo.setOnPreparedListener(lecteur -> {
+            boutonLecture.setEnabled(true);
+        });
+
+        // Gère les erreurs de lecture
+        vueVideo.setOnErrorListener((lecteur, quoi, extra) -> {
+            Toast.makeText(this,
+                    "Impossible de lire cette vidéo",
+                    Toast.LENGTH_SHORT).show();
+            return true;
+        });
+    }
+
+
+    /**
+     * Configure le bouton permettant de lancer la vidéo.
+     */
+    private void initialiserLecture() {
+
+        boutonLecture.setEnabled(false);
+
+        vueVideo.setOnPreparedListener(lecteur -> {
+            boutonLecture.setEnabled(true);
+        });
+
+        boutonLecture.setOnClickListener(v -> {
+            vueVideo.start();
+        });
+    }
+
 }
