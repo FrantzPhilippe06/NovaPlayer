@@ -38,6 +38,7 @@ public class MainActivity extends AppCompatActivity {
     private MediaAdapter adaptateur;
     private RecyclerView listMedias;
     private TextView textAucunMedia;
+    private HistoriqueMedias historique;
 
 
     private final ActivityResultLauncher<String[]>
@@ -66,6 +67,8 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_main);
+
+        historique = new HistoriqueMedias(this);
 
         //recuperation des ids
         textAucunMedia = findViewById(R.id.texte_aucun_media);
@@ -103,6 +106,9 @@ public class MainActivity extends AppCompatActivity {
             }
             intent.putExtra("uriName",media.getUri().toString());
             intent.putExtra("titreMedia", media.getTitre());
+
+            // enregistre le media dans les recents
+            historique.ajouter(media);
             startActivity(intent);
         });
 
@@ -128,8 +134,7 @@ public class MainActivity extends AppCompatActivity {
                         switch (position) {
                             case 0:
                                 textAucunMedia.setText(R.string.aucun_recent);
-                                listMedias.setVisibility(View.GONE);
-                                textAucunMedia.setVisibility(View.VISIBLE);
+                                chargerRecents();
                                 break;
                             case 1:
                                 textAucunMedia.setText(R.string.aucune_video);
@@ -191,6 +196,7 @@ public class MainActivity extends AppCompatActivity {
         startActivity(intent);
     */
         demandePermissions();
+        chargerRecents();
     }
 
     private void demandePermissions() {
@@ -269,4 +275,41 @@ public class MainActivity extends AppCompatActivity {
 
         return false;
     }
+
+    private void chargerRecents() {
+
+        recents.clear();
+        recents.addAll(historique.obtenirRecents());
+
+        mediasAffiches.clear();
+        mediasAffiches.addAll(recents);
+
+        adaptateur.notifyDataSetChanged();
+
+        if (recents.isEmpty()) {
+            listMedias.setVisibility(View.GONE);
+            textAucunMedia.setVisibility(View.VISIBLE);
+        } else {
+            listMedias.setVisibility(View.VISIBLE);
+            textAucunMedia.setVisibility(View.GONE);
+        }
+    }
+
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (historique != null && adaptateur != null) {
+
+            TabLayout onglets = findViewById(R.id.barre_onglets);
+
+            if (onglets != null
+                    && onglets.getSelectedTabPosition() == 0) {
+                chargerRecents();
+            }
+        }
+    }
+
+
 }
